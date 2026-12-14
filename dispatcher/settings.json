@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Todoist__find-tasks",
+      "mcp__Todoist__find-comments",
+      "mcp__Todoist__find-completed-tasks",
+      "mcp__Todoist__find-sections",
+      "mcp__Todoist__find-labels",
+      "mcp__Todoist__fetch-object",
+      "mcp__Todoist__fetch",
+      "mcp__Todoist__get-overview",
+      "mcp__Todoist__user-info",
+      "mcp__Todoist__add-tasks",
+      "mcp__Todoist__update-tasks",
+      "mcp__Todoist__complete-tasks",
+      "mcp__Todoist__uncomplete-tasks",
+      "mcp__Todoist__add-comments",
+      "mcp__Todoist__update-comments",
+      "mcp__Todoist__add-labels",
+      "mcp__claude-code-remote__create_session",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__list_events",
+      "mcp__Claude_Docs__batch",
+      "mcp__Claude_Docs__update",
+      "mcp__Claude_Docs__guide",
+      "WebSearch",
+      "WebFetch",
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "mcp__Todoist__delete-object",
+      "mcp__Todoist__project-management",
+      "mcp__Todoist__project-move",
+      "mcp__Todoist__import-project-template",
+      "mcp__Todoist__export-project-template",
+      "mcp__Todoist__manage-assignments",
+      "mcp__Todoist__update-labels",
+      "mcp__Todoist__set-user-status",
+      "mcp__Todoist__get-workspace-insights",
+      "mcp__Todoist__get-productivity-stats",
+      "mcp__Todoist__find-tasks-by-date",
+      "mcp__Todoist__search",
+      "mcp__claude-code-remote__archive_session",
+      "mcp__claude-code-remote__delete_trigger"
+    ]
+  }
+}

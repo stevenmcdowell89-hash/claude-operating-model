@@ -1,0 +1,70 @@
+# Front Desk routing registry (example; IDs replaced with placeholders).
+# route label -> mode -> target. Read by the Desk orchestrator (desk-prompt.md).
+#
+# Modes:
+#   forward     - full project with its own orchestrator. Move the task (never copy) into
+#                 that project's Requests section, remove C_Ready, comment "Forwarded to
+#                 <project>". The desk never polls, reads or comments inside a full project.
+#   worker-repo - start a worker cloud session against the target repo, passing the task ID.
+#   worker      - start a worker cloud session with no repo.
+#   intake      - no session. Comment "Queued for <next run>", move to In progress, and leave
+#                 it for that project's own scheduled pipeline to consume.
+#
+# enabled: false means the route is known but not usable yet. Move the task to Needs me
+# with @C_Decision and say why.
+#
+# Unknown or missing route: move to Needs me with @C_Decision. Never guess a repo.
+# New routes: the owner adds a Front Desk task asking for one; the desk updates this file and
+# the cheat sheet, then completes the task. Promoting a sandbox experiment adds it here as `forward`.
+
+routes:
+  # --- forward (full projects, each with its own orchestrator) ---
+  CR_Ember:
+    mode: forward
+    enabled: true
+    project: Ember
+    project_id: <ember-project-id>
+    section_id: <ember-requests-section-id>
+    repo: <owner>/Ember
+    description: Health and training app. Promoted from the sandbox; owned by the Ember orchestrator.
+
+  # --- worker-repo ---
+  CR_Sandbox:
+    mode: worker-repo
+    enabled: true
+    repo: <owner>/sandbox
+    description: New experiments and proofs of concept, worked by a session in the sandbox repo.
+
+  # --- worker (no repo) ---
+  CR_Research:
+    mode: worker
+    enabled: true
+    description: Research questions. Answer in a comment (short) or a linked Claude doc, then Needs me with @C_Review.
+
+  # --- intake (consumed by that project's own scheduled pipeline) ---
+  CR_Signal:
+    mode: intake
+    enabled: true
+    next_run: Sunday's Signal run
+    description: Saves for The Signal. Queued for the weekly pipeline.
+
+# Todoist IDs the desk uses. Everything lives under one "Claude" parent project.
+todoist:
+  claude_parent_project: <claude-project-id>
+  front_desk_project: <front-desk-project-id>
+  sections:
+    requests: <requests-section-id>
+    in_progress: <in-progress-section-id>
+    needs_me: <needs-me-section-id>
+    decided_awaiting_results: <decided-section-id>
+    parked: <parked-section-id>
+  cheat_sheet_task: <cheat-sheet-task-id>
+  status:
+    task: <status-task-id>          # "* Desk status": pinned, @C_Status, uncompletable
+    canary_comment: <comment-id>    # edited in place by the daily canary
+    desk_comment: <comment-id>      # edited in place by every desk poll
+
+full_projects:
+  - name: Ember
+    project_id: <ember-project-id>
+    requests_section: <ember-requests-section-id>
